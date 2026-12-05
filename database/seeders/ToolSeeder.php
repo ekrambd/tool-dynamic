@@ -24,14 +24,14 @@ class ToolSeeder extends Seeder
                 'h2_subtitle' => 'Fast & Secure Way to Batch Convert Word to PDF',
                 'aeo_paragraph' => 'To convert a Word document to PDF online for free without signing in, upload your .doc or .docx file to our converter, wait for the chunked upload to reach 100%, and download your formatted PDF immediately.',
                 'conversion_steps' => [
-                    ['title' => 'Upload Your Word Document (.DOC or .DOCX)', 'description' => 'Drag and drop your Microsoft Word file into the upload box above, or click to browse from your computer, phone, or tablet. Our Laravel chunked uploader automatically splits large Word documents with embedded images into small chunks so the upload never times out.'],
+                    ['title' => 'Upload Your Word Document (.DOC or .DOCX)', 'description' => 'Drag and drop your Microsoft Word file into the upload box above, or click to browse from your computer, phone, or tablet. Our application\'s chunked uploader automatically splits large Word documents with embedded images into small chunks so the upload never times out.'],
                     ['title' => 'Monitor Real-Time Chunked Processing', 'description' => 'Watch the live percentage progress bar as your document is securely transferred and converted. Our engine preserves your original fonts, headings, tables, bullet lists, and page margins without shifting the layout.'],
                     ['title' => 'Automatic Quality & Watermark-Free Check', 'description' => 'Once the progress bar reaches 100%, your PDF is generated according to the ISO 32000 standard—completely clean, sharp, and free of any watermarks or branding.'],
                     ['title' => 'Download Your PDF Instantly Without Sign-In', 'description' => 'Click the Download Converted File button to save your PDF immediately. No email address, credit card, or account sign-in is ever required, and your temporary files are automatically removed after download.'],
                 ],
                 'faqs' => [
                     ['question' => 'Is this Word to PDF converter online free without sign-in?', 'answer' => 'Yes. You can convert Word documents to PDF 100% free with no account, no email, and no sign-in required.'],
-                    ['question' => 'Does it support large Word files?', 'answer' => 'Yes. Our Laravel chunked upload system splits large .doc and .docx files into small chunks so they upload reliably without timing out.'],
+                    ['question' => 'Does it support large Word files?', 'answer' => 'Yes. Our application\'s chunked upload system splits large .doc and .docx files into small chunks so they upload reliably without timing out.'],
                     ['question' => 'Will my Word formatting stay intact in the PDF?', 'answer' => 'Yes. Headings, tables, images, and margins are preserved to match the ISO 32000 PDF standard.'],
                     ['question' => 'Are my uploaded Word files stored on your server?', 'answer' => 'No. Files are processed temporarily for conversion and automatically purged after your download.'],
                     ['question' => 'Can I convert both DOC and DOCX formats?', 'answer' => 'Yes, both legacy .doc and modern .docx Microsoft Word formats are fully supported.'],
