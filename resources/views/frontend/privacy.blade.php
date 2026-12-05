@@ -27,6 +27,10 @@
             <h1 class="h2 fw-bold mb-2">Privacy Policy</h1>
             <p class="text-muted small mb-4">Last updated: {{ date('F d, Y') }}</p>
 
+            <div class="alert alert-success border-0">
+                <strong>Zero Data Storage Guarantee:</strong> We do <strong>not</strong> save, store, archive, or sell any user's personal data or uploaded files. Once your conversion is complete and downloaded, your file is permanently deleted from our server.
+            </div>
+
             <h2 class="h5 fw-bold mt-4">1. No Sign-In &amp; Zero Personal Data Collection</h2>
             <p class="text-muted">NovaPDF does not require registration, email addresses, or accounts. Tools such as our Image Color Picker run 100% locally in your browser without uploading any files.</p>
 

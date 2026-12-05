@@ -1,10 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\ToolController as AdminToolController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ToolController;
 use Illuminate\Support\Facades\Route;
 
-// Frontend Home & Dynamic Sitemap
+// Frontend Home, Legal Pages, Blog & Dynamic Sitemap
 Route::get('/', [ToolController::class, 'home'])->name('home');
 Route::get('/sitemap.xml', [ToolController::class, 'sitemap'])->name('sitemap');
 Route::get('/about-us', [ToolController::class, 'about'])->name('about');

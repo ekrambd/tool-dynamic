@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Blog;
 use App\Models\Tool;
 use App\Models\ToolConversion;
 use App\Services\FileConverterService;
@@ -24,10 +25,11 @@ class ToolController extends Controller
     {
         $tool = Tool::where('slug', $slug)->where('is_active', true)->firstOrFail();
         $relatedTools = $tool->relatedTools(4);
+        $supportingBlog = Blog::where('related_tool_slug', $tool->slug)->where('is_published', true)->first();
         $allowedExts = FileConverterService::ALLOWED_EXTENSIONS[$tool->slug] ?? [];
         $acceptAttr = $allowedExts ? '.' . implode(',.', $allowedExts) : '';
 
-        return view('frontend.tool', compact('tool', 'relatedTools', 'acceptAttr', 'allowedExts'));
+        return view('frontend.tool', compact('tool', 'relatedTools', 'supportingBlog', 'acceptAttr', 'allowedExts'));
     }
 
     /**
