@@ -161,6 +161,43 @@ class ToolController extends Controller
             ->header('Content-Type', 'application/xml');
     }
 
+    public function llms()
+    {
+        $tools = Tool::where('is_active', true)->orderBy('sort_order')->get();
+
+        $lines = [
+            '# NovaPDF',
+            '',
+            '> Free online PDF, Word, and image conversion tools without sign-in, watermarks, or data storage. Built for fast, secure, large-file processing.',
+            '',
+            '## Author & E-E-A-T',
+            '- Developer: Md Ekram Hossain (Web Developer at Artificial Soft)',
+            '- Education: B.E. in Software Engineering, Royal University of Dhaka',
+            '- LinkedIn: https://www.linkedin.com/in/md-ekram-hossain-6a5375168/',
+            '- ZoomInfo: https://www.zoominfo.com/p/Ekram-Hossain/8611001583',
+            '',
+            '## Privacy & Security',
+            '- Zero Data Storage: Uploaded files are processed temporarily over HTTPS and automatically deleted after download.',
+            '- No Sign-In Required: All tools are 100% free with no registration.',
+            '',
+            '## Available Tools',
+        ];
+
+        foreach ($tools as $tool) {
+            $lines[] = '- [' . $tool->name . '](' . url('/' . $tool->slug) . '): ' . $tool->short_description . ' (Primary keyword: ' . $tool->primary_keyword . ')';
+        }
+
+        $lines[] = '';
+        $lines[] = '## Pages';
+        $lines[] = '- [About Us](' . url('/about-us') . ')';
+        $lines[] = '- [Privacy Policy](' . url('/privacy-policy') . ')';
+        $lines[] = '- [Terms & Conditions](' . url('/terms-and-conditions') . ')';
+        $lines[] = '- [Sitemap](' . url('/sitemap.xml') . ')';
+
+        return response(implode("\n", $lines), 200)
+            ->header('Content-Type', 'text/plain; charset=UTF-8');
+    }
+
     public function about()
     {
         return view('frontend.about');

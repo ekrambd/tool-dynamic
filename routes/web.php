@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 // Frontend Home, Legal Pages, Blog & Dynamic Sitemap
 Route::get('/', [ToolController::class, 'home'])->name('home');
 Route::get('/sitemap.xml', [ToolController::class, 'sitemap'])->name('sitemap');
+Route::get('/llms.txt', [ToolController::class, 'llms'])->name('llms');
 Route::get('/about-us', [ToolController::class, 'about'])->name('about');
 Route::get('/terms-and-conditions', [ToolController::class, 'terms'])->name('terms');
 Route::get('/privacy-policy', [ToolController::class, 'privacy'])->name('privacy');
