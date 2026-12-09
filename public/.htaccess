@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Force Non-WWW (301 Redirect)
+    RewriteCond %{HTTP_HOST} ^www\.toolfixer\.org$ [NC]
+    RewriteRule ^(.*)$ https://toolfixer.org/$1 [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

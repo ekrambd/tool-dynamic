@@ -51,7 +51,7 @@
 
         $softwareSchema = [
             '@context' => 'https://schema.org',
-            '@type' => 'SoftwareApplication',
+            '@type' => 'WebApplication',
             'name' => $tool->name,
             'operatingSystem' => 'Web',
             'applicationCategory' => 'UtilitiesApplication',
