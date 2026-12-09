@@ -55,6 +55,7 @@
     <div class="container">
         &copy; {{ date('Y') }} ToolFixer by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
         <a href="{{ url('/about-us') }}">About Us</a> |
+        <a href="{{ url('/contact') }}">Contact</a> |
         <a href="{{ url('/terms-and-conditions') }}">Terms &amp; Conditions</a> |
         <a href="{{ url('/privacy-policy') }}">Privacy Policy</a> |
         <a href="{{ url('/sitemap.xml') }}">Sitemap</a>

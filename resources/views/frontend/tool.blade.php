@@ -49,20 +49,6 @@
             ],
         ];
 
-        $softwareSchema = [
-            '@context' => 'https://schema.org',
-            '@type' => 'WebApplication',
-            'name' => $tool->name,
-            'operatingSystem' => 'Web',
-            'applicationCategory' => 'UtilitiesApplication',
-            'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'],
-            'url' => url('/' . $tool->slug),
-            'description' => $tool->meta_description,
-            'dateModified' => $tool->updated_at?->toAtomString(),
-            'author' => $authorSchema,
-            'creator' => $authorSchema,
-        ];
-
         $webPageSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'WebPage',
@@ -108,7 +94,6 @@
             ])->values()->all(),
         ];
     @endphp
-    <script type="application/ld+json">{!! json_encode($softwareSchema, JSON_UNESCAPED_SLASHES) !!}</script>
     <script type="application/ld+json">{!! json_encode($webPageSchema, JSON_UNESCAPED_SLASHES) !!}</script>
     <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES) !!}</script>
     <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES) !!}</script>
@@ -338,6 +323,7 @@
     <div class="container">
         &copy; {{ date('Y') }} ToolFixer by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
         <a href="{{ url('/about-us') }}">About Us</a> |
+        <a href="{{ url('/contact') }}">Contact</a> |
         <a href="{{ url('/terms-and-conditions') }}">Terms &amp; Conditions</a> |
         <a href="{{ url('/privacy-policy') }}">Privacy Policy</a> |
         <a href="{{ url('/sitemap.xml') }}">Sitemap</a>
