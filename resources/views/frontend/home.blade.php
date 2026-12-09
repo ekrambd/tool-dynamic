@@ -78,6 +78,109 @@
             </div>
         @endforeach
     </div>
+
+    <section class="mt-5 pt-4">
+        <div class="text-center mb-4">
+            <h2 class="h3 fw-bold">Why Choose ToolFixer for Online File Conversion?</h2>
+            <p class="text-muted mx-auto" style="max-width: 720px;">
+                ToolFixer is designed to make everyday document and image conversions effortless. Whether you need to convert a single photo or combine multiple files for work or school, our browser-based utilities deliver fast, reliable results without clutter.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="fs-3 text-primary mb-3"><i class="fa-solid fa-unlock"></i></div>
+                        <h3 class="h5 fw-bold">100% Free &amp; No Sign-In Required</h3>
+                        <p class="text-muted small mb-0">
+                            Get instant access to all image and document conversion tools without creating an account, entering an email address, or dealing with hidden paywalls. Every converted file is clean and free of watermarks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="fs-3 text-primary mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3 class="h5 fw-bold">Privacy-First File Handling</h3>
+                        <p class="text-muted small mb-0">
+                            Your files belong to you. All uploads are transmitted over encrypted HTTPS connections, processed solely to perform your requested conversion, and automatically deleted from our servers shortly after completion—with zero permanent storage.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="fs-3 text-primary mb-3"><i class="fa-solid fa-bolt"></i></div>
+                        <h3 class="h5 fw-bold">Fast, Cross-Device Compatibility</h3>
+                        <p class="text-muted small mb-0">
+                            ToolFixer runs smoothly in any modern web browser on Windows, macOS, Linux, Android, and iOS. There is no heavy desktop software or mobile app to install—just upload, convert, and download in seconds.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-5 pt-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="h4 fw-bold mb-4">Frequently Asked Questions</h2>
+                <div class="accordion accordion-flush" id="homeFaqAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#homeFaq1">
+                                Are my uploaded files safe and private on ToolFixer?
+                            </button>
+                        </h3>
+                        <div id="homeFaq1" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body text-muted small">
+                                Yes. All file transfers are protected with HTTPS encryption, and uploaded documents or images are automatically removed from our servers after processing. We never sell, share, or permanently store your files.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#homeFaq2">
+                                Are there any file size or daily usage limits?
+                            </button>
+                        </h3>
+                        <div id="homeFaq2" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body text-muted small">
+                                ToolFixer uses a chunked upload architecture so you can process large PDFs, Word documents, and high-resolution images reliably without hitting frustrating daily paywalls or forced sign-up prompts.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#homeFaq3">
+                                Which file formats does ToolFixer support?
+                            </button>
+                        </h3>
+                        <div id="homeFaq3" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body text-muted small">
+                                We support popular document and image formats including PDF, Word (DOCX), HEIC, WebP, PNG, and JPG/JPEG, plus utility tools like our online Image Color Picker for extracting HEX and RGB values.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#homeFaq4">
+                                Is ToolFixer completely free to use without registration?
+                            </button>
+                        </h3>
+                        <div id="homeFaq4" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body text-muted small">
+                                Yes, every tool on ToolFixer is 100% free to use with no sign-in, no subscription, and no watermarks added to your output files.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer class="py-4 bg-white border-top text-center text-muted small">

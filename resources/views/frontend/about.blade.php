@@ -30,12 +30,22 @@
         <div class="card-body p-4 p-md-5">
             <h1 class="h2 fw-bold mb-3">About ToolFixer</h1>
             <p class="text-muted">
-                <strong>ToolFixer</strong> is a free, privacy-first online utility platform built to help students, professionals, and businesses convert PDFs, Word documents, and images in seconds—<strong>without sign-in, subscriptions, or watermarks</strong>.
+                <strong>ToolFixer</strong> is a free, privacy-first online utility platform built to help students, creators, developers, and everyday users convert PDFs, Word documents, and images in seconds—<strong>without sign-in, subscriptions, or watermarks</strong>.
             </p>
 
-            <h2 class="h5 fw-bold mt-4">Why We Built ToolFixer</h2>
+            <h2 class="h5 fw-bold mt-4">Our Mission</h2>
             <p class="text-muted">
-                Most online document converters force users to create accounts, hit strict daily limits, or wait through slow uploads. ToolFixer solves this with a <strong>chunked upload architecture</strong> that handles large files reliably and deletes temporary files automatically after download.
+                Most online file converters force users to create accounts, hit restrictive daily limits, or wait through unreliable uploads. ToolFixer was built with a simple mission: to simplify everyday digital file conversion and optimization tasks with speed, reliability, and zero friction. Powered by a chunked upload architecture, our platform handles both quick single-file conversions and larger documents smoothly right in your browser.
+            </p>
+
+            <h2 class="h5 fw-bold mt-4">What We Offer</h2>
+            <p class="text-muted">
+                ToolFixer provides a growing suite of fast, browser-based utilities tailored for modern workflows. Whether you are converting iPhone photos with our <strong>HEIC to JPG</strong> and <strong>HEIC to PNG</strong> converters, optimizing web graphics with <strong>WebP to JPG/PNG</strong> and <strong>PNG to JPG</strong> tools, or managing documents with <strong>PDF to Word</strong>, <strong>Word to PDF</strong>, <strong>PDF to JPG</strong>, and <strong>Combine JPG to PDF</strong>, every tool works seamlessly across Windows, macOS, Android, and iOS without installing extra software.
+            </p>
+
+            <h2 class="h5 fw-bold mt-4">Security &amp; Privacy Commitment</h2>
+            <p class="text-muted">
+                Your privacy comes first. Every file uploaded to ToolFixer is transmitted over an encrypted HTTPS connection and processed strictly to complete your conversion. We never sell, share, or permanently store your documents or images—temporary files are automatically deleted from our servers shortly after your download is ready.
             </p>
 
             <h2 class="h5 fw-bold mt-4">About the Developer (E-E-A-T)</h2>
