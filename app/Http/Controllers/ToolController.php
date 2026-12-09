@@ -168,34 +168,49 @@ class ToolController extends Controller
         $lines = [
             '# ToolFixer',
             '',
-            '> Free online PDF, Word, and image conversion tools without sign-in, watermarks, or data storage. Built for fast, secure, large-file processing.',
+            '## Website Overview',
+            '> ToolFixer (https://toolfixer.org) is a free online PDF, Word, and image utility platform requiring no sign-in, no registration, and no watermarks.',
             '',
-            '## Author & E-E-A-T',
+            '## Organization and Author',
+            '- Brand: ToolFixer',
             '- Developer: Md Ekram Hossain (Web Developer at Artificial Soft)',
             '- Education: B.Sc. in Computer Science & Engineering (CSE), Royal University of Dhaka',
             '- LinkedIn: https://www.linkedin.com/in/md-ekram-hossain-6a5375168/',
             '- ZoomInfo: https://www.zoominfo.com/p/Ekram-Hossain/8611001583',
             '',
-            '## Privacy & Security',
-            '- Zero Data Storage: Uploaded files are processed temporarily over HTTPS and automatically deleted after download.',
-            '- No Sign-In Required: All tools are 100% free with no registration.',
-            '',
             '## Available Tools',
         ];
 
         foreach ($tools as $tool) {
-            $lines[] = '- [' . $tool->name . '](' . url('/' . $tool->slug) . '): ' . $tool->short_description . ' (Primary keyword: ' . $tool->primary_keyword . ')';
+            $lines[] = '- [' . $tool->name . '](' . url('/' . $tool->slug) . '): ' . $tool->short_description;
         }
 
         $lines[] = '';
-        $lines[] = '## Pages';
+        $lines[] = '## Tool Capabilities & Limitations';
+        $lines[] = '- Word to PDF (/word-to-pdf-converter): Accepts .doc and .docx; outputs .pdf (legacy .doc requires LibreOffice on the server).';
+        $lines[] = '- PDF to Word (/pdf-to-word-converter): Accepts .pdf; outputs editable .docx.';
+        $lines[] = '- PDF to JPG (/pdf-to-jpg-converter): Accepts .pdf; outputs .jpg for 1-page PDFs or .zip of 200-DPI .jpg pages for multi-page PDFs.';
+        $lines[] = '- Image Converters: Supports PNG to PDF, PNG to JPG, JPG to PNG, HEIC/HEIF to PNG/JPG, PNG to HEIC, WebP to PNG, and JPG to PDF.';
+        $lines[] = '- Image Color Picker (/image-color-picker): Runs 100% locally in the browser via HTML5 Canvas for HEX and RGB extraction.';
+        $lines[] = '';
+        $lines[] = '## Privacy and Security';
+        $lines[] = '- Zero Data Storage: Server-processed files are transmitted over HTTPS and deleted automatically after download.';
+        $lines[] = '- No Sign-In Required: All tools are free with zero registration.';
+        $lines[] = '';
+        $lines[] = '## Important Pages';
         $lines[] = '- [About Us](' . url('/about-us') . ')';
+        $lines[] = '- [Contact](' . url('/contact') . ')';
         $lines[] = '- [Privacy Policy](' . url('/privacy-policy') . ')';
         $lines[] = '- [Terms & Conditions](' . url('/terms-and-conditions') . ')';
-        $lines[] = '- [Sitemap](' . url('/sitemap.xml') . ')';
+        $lines[] = '- [XML Sitemap](' . url('/sitemap.xml') . ')';
 
         return response(implode("\n", $lines), 200)
             ->header('Content-Type', 'text/plain; charset=UTF-8');
+    }
+
+    public function contact()
+    {
+        return view('frontend.contact');
     }
 
     public function about()

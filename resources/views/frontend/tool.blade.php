@@ -18,6 +18,9 @@
     <meta property="og:title" content="{{ $tool->meta_title }}">
     <meta property="og:description" content="{{ $tool->meta_description }}">
     <meta property="og:url" content="{{ url('/' . $tool->slug) }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $tool->meta_title }}">
+    <meta name="twitter:description" content="{{ $tool->meta_description }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">

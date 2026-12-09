@@ -13,6 +13,12 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>{{ url('/contact') }}</loc>
+        <lastmod>{{ now()->toAtomString() }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>{{ url('/terms-and-conditions') }}</loc>
         <lastmod>{{ now()->toAtomString() }}</lastmod>
         <changefreq>monthly</changefreq>

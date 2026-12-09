@@ -5,29 +5,54 @@ Disallow: /admin/
 Disallow: /tools/download/
 Disallow: /tools/*/upload-chunk
 
-# Explicitly allow AI & GEO Search Crawlers
+# AI Search & GEO Crawlers
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
+Disallow: /admin/
+Disallow: /tools/download/
+Disallow: /tools/*/upload-chunk
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin
+Disallow: /admin/
+Disallow: /tools/download/
+Disallow: /tools/*/upload-chunk
 
 User-agent: GPTBot
 Allow: /
 Disallow: /admin
+Disallow: /admin/
+Disallow: /tools/download/
+Disallow: /tools/*/upload-chunk
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin
+Disallow: /admin/
+Disallow: /tools/download/
+Disallow: /tools/*/upload-chunk
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
+Disallow: /admin/
+Disallow: /tools/download/
+Disallow: /tools/*/upload-chunk
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /tools/download/
+Disallow: /tools/*/upload-chunk
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin
+Disallow: /admin/
+Disallow: /tools/download/
+Disallow: /tools/*/upload-chunk
 
 Sitemap: https://toolfixer.org/sitemap.xml
