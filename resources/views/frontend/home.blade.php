@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaPDF — Free Online PDF & Document Tools Without Sign-In</title>
+    <title>ToolFixer — Free Online PDF & Document Tools Without Sign-In</title>
     <meta name="description" content="Convert Word to PDF, PDF to Word, PDF to JPG, and PNG to PDF online for free without sign-in. Fast, secure, and supports large files.">
     <meta name="author" content="Md Ekram Hossain, Web Developer">
     <meta name="geo.region" content="US">
@@ -15,7 +15,7 @@
         $homeSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
-            'name' => 'NovaPDF',
+            'name' => 'ToolFixer',
             'url' => url('/'),
             'author' => [
                 '@type' => 'Person',
@@ -29,11 +29,13 @@
         ];
     @endphp
     <script type="application/ld+json">{!! json_encode($homeSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/favicon.png') }}">
 </head>
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold text-primary" href="{{ url('/') }}">NovaPDF</a>
+        <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="{{ url('/') }}"><img src="{{ asset('assets/logo.svg') }}" alt="ToolFixer Logo" width="32" height="32"><span>ToolFixer</span></a>
         <div class="navbar-nav ms-auto flex-row gap-3">
             @foreach($tools->groupBy('category') as $category => $catTools)
                 <div class="nav-item dropdown">
@@ -80,7 +82,7 @@
 
 <footer class="py-4 bg-white border-top text-center text-muted small">
     <div class="container">
-        &copy; {{ date('Y') }} NovaPDF by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
+        &copy; {{ date('Y') }} ToolFixer by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
         <a href="{{ url('/about-us') }}">About Us</a> |
         <a href="{{ url('/terms-and-conditions') }}">Terms &amp; Conditions</a> |
         <a href="{{ url('/privacy-policy') }}">Privacy Policy</a> |

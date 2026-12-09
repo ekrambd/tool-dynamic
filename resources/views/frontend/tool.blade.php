@@ -29,7 +29,7 @@
             'name' => 'Md Ekram Hossain',
             'alternateName' => 'Ekram Hossain',
             'jobTitle' => 'Web Developer',
-            'description' => 'Web Developer at Artificial Soft with a Bachelor of Engineering in Software Engineering from Royal University of Dhaka, specializing in secure web applications and online document tools.',
+            'description' => 'Web Developer at Artificial Soft with a B.Sc. in Computer Science & Engineering (CSE) from Royal University of Dhaka, specializing in secure web applications and online document tools.',
             'worksFor' => [
                 '@type' => 'Organization',
                 'name' => 'Artificial Soft',
@@ -110,11 +110,13 @@
     <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES) !!}</script>
     <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES) !!}</script>
     <script type="application/ld+json">{!! json_encode($howToSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/favicon.png') }}">
 </head>
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold text-primary" href="{{ url('/') }}">NovaPDF</a>
+        <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="{{ url('/') }}"><img src="{{ asset('assets/logo.svg') }}" alt="ToolFixer Logo" width="32" height="32"><span>ToolFixer</span></a>
         @php $navGroups = \App\Models\Tool::where('is_active', true)->orderBy('sort_order')->get()->groupBy('category'); @endphp
         <div class="navbar-nav ms-auto flex-row gap-3">
             @foreach($navGroups as $category => $catTools)
@@ -179,7 +181,7 @@
                 <i class="fa-solid {{ $tool->icon ?? 'fa-cloud-arrow-up' }} fs-1 text-primary mb-3"></i>
                 <h3 class="h5 fw-bold">Drop your file here or click to browse</h3>
                 <p class="text-muted small mb-0">
-                    Supports large files via chunked upload. 100% Free &amp; No Sign-In.
+                    Supports large files via chunked <span class="fw-bold text-success text-decoration-underline" style="cursor: pointer;">upload</span>. 100% Free &amp; No Sign-In.
                     @if(!empty($allowedExts))
                         <span class="d-block mt-1 fw-semibold text-primary">Allowed: {{ strtoupper(implode(', ', $allowedExts)) }}</span>
                     @endif
@@ -310,7 +312,7 @@
                         <span class="text-muted fw-normal">— Web Developer at Artificial Soft</span>
                     </h2>
                     <p class="small text-muted mb-1">
-                        B.E. in Software Engineering (Royal University of Dhaka). Specializing in fast, privacy-first web applications and document tools.
+                        B.Sc. in Computer Science & Engineering (CSE) (Royal University of Dhaka). Specializing in fast, privacy-first web applications and document tools.
                     </p>
                     <p class="small text-muted mb-0">
                         <i class="fa-solid fa-shield-halved text-success me-1"></i>HTTPS Encrypted &amp; Auto-Deleted After Download · Last verified: {{ $tool->updated_at?->format('M d, Y') }}
@@ -331,7 +333,7 @@
 
 <footer class="py-4 bg-white border-top text-center text-muted small">
     <div class="container">
-        &copy; {{ date('Y') }} NovaPDF by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
+        &copy; {{ date('Y') }} ToolFixer by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
         <a href="{{ url('/about-us') }}">About Us</a> |
         <a href="{{ url('/terms-and-conditions') }}">Terms &amp; Conditions</a> |
         <a href="{{ url('/privacy-policy') }}">Privacy Policy</a> |

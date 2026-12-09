@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy | NovaPDF</title>
-    <meta name="description" content="Read the NovaPDF Privacy Policy. Learn how we protect your uploaded files with HTTPS encryption and automatic deletion after conversion.">
+    <title>Privacy Policy | ToolFixer</title>
+    <meta name="description" content="Read the ToolFixer Privacy Policy. Learn how we protect your uploaded files with HTTPS encryption and automatic deletion after conversion.">
     <link rel="canonical" href="{{ url('/privacy-policy') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/favicon.png') }}">
 </head>
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold text-primary" href="{{ url('/') }}">NovaPDF</a>
+        <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="{{ url('/') }}"><img src="{{ asset('assets/logo.svg') }}" alt="ToolFixer Logo" width="32" height="32"><span>ToolFixer</span></a>
         <div class="navbar-nav ms-auto flex-row gap-3">
             <a class="nav-link" href="{{ url('/') }}">All Tools</a>
             <a class="nav-link" href="{{ url('/about-us') }}">About Us</a>
@@ -32,7 +34,7 @@
             </div>
 
             <h2 class="h5 fw-bold mt-4">1. No Sign-In &amp; Zero Personal Data Collection</h2>
-            <p class="text-muted">NovaPDF does not require registration, email addresses, or accounts. Tools such as our Image Color Picker run 100% locally in your browser without uploading any files.</p>
+            <p class="text-muted">ToolFixer does not require registration, email addresses, or accounts. Tools such as our Image Color Picker run 100% locally in your browser without uploading any files.</p>
 
             <h2 class="h5 fw-bold mt-4">2. How Uploaded Files Are Handled</h2>
             <p class="text-muted">When you use server-assisted converters (such as Word to PDF, PDF to Word, PDF to JPG, or HEIC conversion), your file is transmitted over HTTPS, processed temporarily, and automatically deleted immediately after your download completes.</p>
@@ -51,7 +53,7 @@
 
 <footer class="py-4 bg-white border-top text-center text-muted small">
     <div class="container">
-        &copy; {{ date('Y') }} NovaPDF by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
+        &copy; {{ date('Y') }} ToolFixer by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
         <a href="{{ url('/about-us') }}">About Us</a> |
         <a href="{{ url('/terms-and-conditions') }}">Terms &amp; Conditions</a> |
         <a href="{{ url('/privacy-policy') }}">Privacy Policy</a> |

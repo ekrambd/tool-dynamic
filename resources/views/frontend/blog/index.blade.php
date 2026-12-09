@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog &amp; Guides | NovaPDF – Free Online Document Tools</title>
+    <title>Blog &amp; Guides | ToolFixer – Free Online Document Tools</title>
     <meta name="description" content="Step-by-step guides on converting PDFs, Word documents, and HEIC images for free without sign-in.">
     <link rel="canonical" href="{{ url('/blog') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -11,7 +11,7 @@
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold text-primary" href="{{ url('/') }}">NovaPDF</a>
+        <a class="navbar-brand fw-bold text-primary" href="{{ url('/') }}">ToolFixer</a>
         <div class="navbar-nav ms-auto flex-row gap-3">
             <a class="nav-link" href="{{ url('/') }}">All Tools</a>
             <a class="nav-link active fw-semibold" href="{{ url('/blog') }}">Blog</a>
@@ -40,7 +40,7 @@
 
 <footer class="py-4 bg-white border-top text-center text-muted small">
     <div class="container">
-        &copy; {{ date('Y') }} NovaPDF by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
+        &copy; {{ date('Y') }} ToolFixer by <a href="https://www.linkedin.com/in/md-ekram-hossain-6a5375168/" target="_blank" rel="author noopener noreferrer">Md Ekram Hossain (Web Developer)</a>. |
         <a href="{{ url('/about-us') }}">About Us</a> |
         <a href="{{ url('/terms-and-conditions') }}">Terms &amp; Conditions</a> |
         <a href="{{ url('/privacy-policy') }}">Privacy Policy</a> |

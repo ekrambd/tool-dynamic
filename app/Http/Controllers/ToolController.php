@@ -166,13 +166,13 @@ class ToolController extends Controller
         $tools = Tool::where('is_active', true)->orderBy('sort_order')->get();
 
         $lines = [
-            '# NovaPDF',
+            '# ToolFixer',
             '',
             '> Free online PDF, Word, and image conversion tools without sign-in, watermarks, or data storage. Built for fast, secure, large-file processing.',
             '',
             '## Author & E-E-A-T',
             '- Developer: Md Ekram Hossain (Web Developer at Artificial Soft)',
-            '- Education: B.E. in Software Engineering, Royal University of Dhaka',
+            '- Education: B.Sc. in Computer Science & Engineering (CSE), Royal University of Dhaka',
             '- LinkedIn: https://www.linkedin.com/in/md-ekram-hossain-6a5375168/',
             '- ZoomInfo: https://www.zoominfo.com/p/Ekram-Hossain/8611001583',
             '',

@@ -1,9 +1,33 @@
 User-agent: *
 Allow: /
-
 Disallow: /admin
 Disallow: /admin/
 Disallow: /tools/download/
 Disallow: /tools/*/upload-chunk
 
-Sitemap: /sitemap.xml
+# Explicitly allow AI & GEO Search Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+
+Sitemap: https://toolfixer.org/sitemap.xml
