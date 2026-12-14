@@ -16,25 +16,60 @@
         .blog-content li { margin-bottom: 0.5rem; }
     </style>
     @php
+        $authorSchema = [
+            '@type' => 'Person',
+            'name' => 'Md Ekram Hossain',
+            'jobTitle' => 'Web Developer',
+            'worksFor' => ['@type' => 'Organization', 'name' => 'Artificial Soft'],
+            'alumniOf' => ['@type' => 'CollegeOrUniversity', 'name' => 'Royal University of Dhaka'],
+            'sameAs' => [
+                'https://www.linkedin.com/in/md-ekram-hossain-6a5375168/',
+                'https://www.zoominfo.com/p/Ekram-Hossain/8611001583',
+            ],
+        ];
+
         $articleSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'Article',
             'headline' => $post->title,
             'description' => $post->meta_description,
+            'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => url('/blog/' . $post->slug)],
             'datePublished' => $post->created_at?->toAtomString(),
             'dateModified' => $post->updated_at?->toAtomString(),
-            'author' => [
-                '@type' => 'Person',
-                'name' => 'Md Ekram Hossain',
-                'jobTitle' => 'Web Developer',
-                'sameAs' => [
-                    'https://www.linkedin.com/in/md-ekram-hossain-6a5375168/',
-                    'https://www.zoominfo.com/p/Ekram-Hossain/8611001583',
-                ],
+            'author' => $authorSchema,
+            'publisher' => ['@type' => 'Organization', 'name' => 'ToolFixer', 'url' => url('/')],
+        ];
+
+        $breadcrumbSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blogs', 'item' => url('/blog')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $post->title, 'item' => url('/blog/' . $post->slug)],
             ],
+        ];
+
+        preg_match_all('/<li><strong>\d+\.\s*(.*?)<\/strong>\s*(.*?)<\/li>/s', $post->content, $faqMatches, PREG_SET_ORDER);
+        $faqEntities = [];
+        foreach ($faqMatches as $m) {
+            $faqEntities[] = [
+                '@type' => 'Question',
+                'name' => trim(strip_tags($m[1])),
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(strip_tags($m[2]))],
+            ];
+        }
+        $faqSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => $faqEntities,
         ];
     @endphp
     <script type="application/ld+json">{!! json_encode($articleSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+    <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+    @if(!empty($faqEntities))
+    <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES) !!}</script>
+    @endif
 </head>
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">

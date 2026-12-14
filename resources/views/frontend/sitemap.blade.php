@@ -38,4 +38,18 @@
         <priority>0.9</priority>
     </url>
     @endforeach
+    <url>
+        <loc>{{ url('/blog') }}</loc>
+        <lastmod>{{ now()->toAtomString() }}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    @foreach($blogs ?? [] as $blog)
+    <url>
+        <loc>{{ url('/blog/' . $blog->slug) }}</loc>
+        <lastmod>{{ $blog->updated_at->toAtomString() }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    @endforeach
 </urlset>

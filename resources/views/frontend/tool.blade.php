@@ -119,6 +119,7 @@
                     </ul>
                 </div>
             @endforeach
+            <a class="nav-link fw-semibold" href="{{ url('/blog') }}">Blogs</a>
         </div>
     </div>
 </nav>
@@ -140,7 +141,12 @@
     <section class="card shadow-sm border-0 mx-auto mb-5" style="max-width: 820px;">
         <div class="card-body p-4 text-center">
             <input type="file" id="cpInput" accept="image/*" class="form-control mb-3">
-            <canvas id="cpCanvas" class="border rounded d-none mx-auto img-fluid" style="cursor: crosshair; max-height: 420px;"></canvas>
+            <div id="cpCanvasWrapper" class="position-relative d-inline-block d-none">
+                <button type="button" id="cpRemoveBtn" class="btn btn-danger btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow" title="Remove Image" aria-label="Remove Image" style="width: 32px; height: 32px; line-height: 1; z-index: 5;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <canvas id="cpCanvas" class="border rounded mx-auto img-fluid" style="cursor: crosshair; max-height: 420px;"></canvas>
+            </div>
             <div id="cpResult" class="row g-2 mt-3 d-none align-items-center justify-content-center">
                 <div class="col-auto">
                     <div id="cpSwatch" class="rounded border" style="width: 48px; height: 48px; background: #2563eb;"></div>
@@ -179,6 +185,11 @@
 
             <div id="errorAlert" class="alert alert-danger mt-3 d-none mb-0"></div>
 
+            <div id="imagePreviewWrapper" class="mt-4 d-none">
+                <img id="imagePreviewImg" src="" alt="Uploaded Image Preview" class="img-fluid rounded border shadow-sm mb-2 d-none" style="max-height: 240px;">
+                <p id="imagePreviewName" class="small text-muted fw-semibold mb-2 d-none"></p>
+            </div>
+
             <div id="progressWrapper" class="mt-4 d-none">
                 <div class="d-flex justify-content-between small fw-semibold mb-1">
                     <span id="statusText">Uploading &amp; processing...</span>
@@ -192,9 +203,33 @@
 
             <div id="downloadWrapper" class="mt-4 d-none">
                 <div class="alert alert-success">Conversion complete! Your file is ready.</div>
-                <a id="downloadBtn" href="#" class="btn btn-success btn-lg px-4">
-                    <i class="fa-solid fa-download me-2"></i><span id="downloadBtnText">Download Converted File</span>
-                </a>
+                <div id="imageSizeWrapper" class="mb-3 d-none">
+                    <div class="small fw-semibold text-muted mb-2">Select Download Size:</div>
+                    <div class="btn-group flex-wrap" role="group" aria-label="Image size options">
+                        <input type="radio" class="btn-check" name="imgScale" id="scale100" value="100" checked>
+                        <label class="btn btn-outline-primary btn-sm" for="scale100">Original (100%)</label>
+
+                        <input type="radio" class="btn-check" name="imgScale" id="scale75" value="75">
+                        <label class="btn btn-outline-primary btn-sm" for="scale75">75% (Large)</label>
+
+                        <input type="radio" class="btn-check" name="imgScale" id="scale50" value="50">
+                        <label class="btn btn-outline-primary btn-sm" for="scale50">50% (Medium)</label>
+
+                        <input type="radio" class="btn-check" name="imgScale" id="scale25" value="25">
+                        <label class="btn btn-outline-primary btn-sm" for="scale25">25% (Small)</label>
+
+                        <input type="radio" class="btn-check" name="imgScale" id="scale10" value="10">
+                        <label class="btn btn-outline-primary btn-sm" for="scale10">10% (Thumb)</label>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <a id="downloadBtn" href="#" class="btn btn-success btn-lg px-4">
+                        <i class="fa-solid fa-download me-2"></i><span id="downloadBtnText">Download Converted File</span>
+                    </a>
+                    <button type="button" id="removeFileBtn" class="btn btn-outline-danger btn-lg px-4">
+                        <i class="fa-solid fa-trash me-2"></i>Remove File
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -234,6 +269,25 @@
                     </a>
                 </div>
             @endforeach
+        </div>
+    </section>
+    @endif
+
+    {{-- Supporting Blog Inbound Link --}}
+    @if(!empty($supportingBlog))
+    <section class="mb-5">
+        <h2 class="h4 fw-bold mb-3">Related Guide &amp; Best Practices</h2>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                <div>
+                    <span class="badge bg-primary-subtle text-primary mb-1">Technical Guide</span>
+                    <h3 class="h5 fw-bold mb-1">
+                        <a href="{{ url('/blog/' . $supportingBlog->slug) }}" class="text-decoration-none text-dark">{{ $supportingBlog->title }}</a>
+                    </h3>
+                    <p class="text-muted small mb-0">{{ $supportingBlog->excerpt }}</p>
+                </div>
+                <a href="{{ url('/blog/' . $supportingBlog->slug) }}" class="btn btn-outline-primary btn-sm flex-shrink-0">Read Full Guide</a>
+            </div>
         </div>
     </section>
     @endif
@@ -341,6 +395,8 @@
     const swatch = document.getElementById('cpSwatch');
     const hexOut = document.getElementById('cpHex');
     const rgbOut = document.getElementById('cpRgb');
+    const removeBtn = document.getElementById('cpRemoveBtn');
+    const canvasWrapper = document.getElementById('cpCanvasWrapper');
 
     input.addEventListener('change', function () {
         const file = this.files[0];
@@ -350,10 +406,19 @@
             canvas.width = img.width;
             canvas.height = img.height;
             ctx.drawImage(img, 0, 0);
-            canvas.classList.remove('d-none');
+            canvasWrapper.classList.remove('d-none');
             result.classList.remove('d-none');
         };
         img.src = URL.createObjectURL(file);
+    });
+
+    removeBtn.addEventListener('click', function () {
+        input.value = '';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvasWrapper.classList.add('d-none');
+        result.classList.add('d-none');
+        hexOut.value = '';
+        rgbOut.value = '';
     });
 
     canvas.addEventListener('click', function (e) {
@@ -383,14 +448,61 @@
     const downloadWrapper = document.getElementById('downloadWrapper');
     const downloadBtn = document.getElementById('downloadBtn');
     const downloadBtnText = document.getElementById('downloadBtnText');
+    const removeFileBtn = document.getElementById('removeFileBtn');
+    const imagePreviewWrapper = document.getElementById('imagePreviewWrapper');
+    const imagePreviewImg = document.getElementById('imagePreviewImg');
+    const imagePreviewName = document.getElementById('imagePreviewName');
+    const imageSizeWrapper = document.getElementById('imageSizeWrapper');
     const allowedExts = @json($allowedExts);
+    const isImageTool = @json($tool->category === 'Image Tools' || in_array($tool->slug, ['png-to-pdf-converter', 'combine-jpg-to-pdf']));
 
     let isProcessing = false;
+    let isCancelled = false;
+    let hasConvertedFile = false;
+    let baseDownloadUrl = '';
+    let pendingFile = null;
+
+    function resetUploadState() {
+        isCancelled = true;
+        isProcessing = false;
+        hasConvertedFile = false;
+        pendingFile = null;
+        fileInput.value = '';
+        progressWrapper.classList.add('d-none');
+        downloadWrapper.classList.add('d-none');
+        errorAlert.classList.add('d-none');
+        if (imagePreviewWrapper) {
+            imagePreviewWrapper.classList.add('d-none');
+            imagePreviewImg.classList.add('d-none');
+            imagePreviewImg.src = '';
+            imagePreviewName.classList.add('d-none');
+            startConvertBtn.classList.add('d-none');
+        }
+        progressBar.classList.remove('bg-success');
+        progressBar.classList.add('progress-bar-animated');
+        progressBar.style.width = '0%';
+        progressBar.textContent = '0%';
+        progressPercent.textContent = '0%';
+    }
+
+    if (removeFileBtn) removeFileBtn.addEventListener('click', resetUploadState);
+    if (downloadBtn) {
+        downloadBtn.addEventListener('click', function () {
+            hasConvertedFile = false;
+        });
+    }
+    document.querySelectorAll('input[name="imgScale"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+            if (baseDownloadUrl) {
+                downloadBtn.href = baseDownloadUrl + '&scale=' + this.value;
+            }
+        });
+    });
 
     window.addEventListener('beforeunload', function (e) {
-        if (isProcessing) {
+        if (isProcessing || hasConvertedFile) {
             e.preventDefault();
-            e.returnValue = 'File upload/processing is in progress. Are you sure you want to leave?';
+            e.returnValue = '';
         }
     });
 
@@ -403,11 +515,38 @@
     dropZone.addEventListener('drop', (e) => {
         e.preventDefault();
         dropZone.classList.remove('bg-light');
-        if (e.dataTransfer.files.length) uploadInChunks(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files.length) handleFileSelection(e.dataTransfer.files[0]);
     });
     fileInput.addEventListener('change', () => {
-        if (fileInput.files.length) uploadInChunks(fileInput.files[0]);
+        if (fileInput.files.length) handleFileSelection(fileInput.files[0]);
     });
+
+    function handleFileSelection(file) {
+        errorAlert.classList.add('d-none');
+        downloadWrapper.classList.add('d-none');
+        progressWrapper.classList.add('d-none');
+
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (allowedExts.length && !allowedExts.includes(ext)) {
+            showError('Invalid file type .' + ext + '. Please upload: .' + allowedExts.join(', .'));
+            return;
+        }
+
+        if (isImageTool && imagePreviewWrapper) {
+            imagePreviewWrapper.classList.remove('d-none');
+            if (['png', 'jpg', 'jpeg', 'webp'].includes(ext)) {
+                imagePreviewImg.src = URL.createObjectURL(file);
+                imagePreviewImg.classList.remove('d-none');
+                imagePreviewName.classList.add('d-none');
+            } else {
+                imagePreviewImg.classList.add('d-none');
+                imagePreviewName.textContent = 'Selected: ' + file.name;
+                imagePreviewName.classList.remove('d-none');
+            }
+        }
+
+        uploadInChunks(file);
+    }
 
     function showError(msg) {
         errorAlert.textContent = msg;
@@ -425,12 +564,20 @@
             return;
         }
 
+        if (['png', 'jpg', 'jpeg', 'webp'].includes(ext) && imagePreviewWrapper) {
+            imagePreviewImg.src = URL.createObjectURL(file);
+            imagePreviewWrapper.classList.remove('d-none');
+        } else if (imagePreviewWrapper) {
+            imagePreviewWrapper.classList.add('d-none');
+        }
+
         const chunkSize = 1024 * 1024; // 1MB chunks
         const totalChunks = Math.max(1, Math.ceil(file.size / chunkSize));
         const uploadId = 'up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
         const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 
         isProcessing = true;
+        isCancelled = false;
         progressWrapper.classList.remove('d-none');
         processingWarning.classList.remove('d-none');
         progressBar.classList.remove('bg-success');
@@ -442,6 +589,7 @@
 
         try {
             for (let i = 0; i < totalChunks; i++) {
+                if (isCancelled) return;
                 if (i === totalChunks - 1) {
                     statusText.textContent = 'Converting file on server...';
                 }
@@ -474,13 +622,28 @@
                 progressPercent.textContent = data.progress + '%';
 
                 if (data.completed) {
+                    hasConvertedFile = true;
                     statusText.textContent = 'Completed!';
                     progressBar.classList.remove('progress-bar-animated');
                     progressBar.classList.add('bg-success');
                     processingWarning.classList.add('d-none');
-                    downloadBtn.href = data.download_url;
+                    baseDownloadUrl = data.download_url;
+                    const scale100 = document.getElementById('scale100');
+                    if (scale100) scale100.checked = true;
+                    downloadBtn.href = baseDownloadUrl;
                     downloadBtnText.textContent = 'Download ' + (data.output_filename || 'Converted File');
                     downloadWrapper.classList.remove('d-none');
+
+                    const outExt = ((data.output_filename || '').split('.').pop() || '').toLowerCase();
+                    if (['png', 'jpg', 'jpeg', 'webp'].includes(outExt) && imagePreviewWrapper) {
+                        imagePreviewImg.src = data.download_url;
+                        imagePreviewImg.classList.remove('d-none');
+                        imagePreviewName.classList.add('d-none');
+                        imagePreviewWrapper.classList.remove('d-none');
+                        if (imageSizeWrapper) imageSizeWrapper.classList.remove('d-none');
+                    } else if (imageSizeWrapper) {
+                        imageSizeWrapper.classList.add('d-none');
+                    }
                 }
             }
         } catch (err) {

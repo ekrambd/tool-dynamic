@@ -49,6 +49,7 @@
                     </ul>
                 </div>
             @endforeach
+            <a class="nav-link fw-semibold" href="{{ url('/blog') }}">Blogs</a>
         </div>
     </div>
 </nav>
@@ -137,7 +138,7 @@
                         </h3>
                         <div id="homeFaq1" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
                             <div class="accordion-body text-muted small">
-                                Yes. All file transfers are protected with HTTPS encryption, and uploaded documents or images are automatically removed from our servers after processing. We never sell, share, or permanently store your files.
+                                Yes. All file transfers are protected with HTTPS encryption, and uploaded or converted files are automatically removed from our servers within <strong>15 minutes</strong>. We never sell, share, or permanently store your files.
                             </div>
                         </div>
                     </div>

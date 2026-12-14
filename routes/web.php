@@ -13,6 +13,8 @@ Route::get('/about-us', [ToolController::class, 'about'])->name('about');
 Route::get('/contact', [ToolController::class, 'contact'])->name('contact');
 Route::get('/terms-and-conditions', [ToolController::class, 'terms'])->name('terms');
 Route::get('/privacy-policy', [ToolController::class, 'privacy'])->name('privacy');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 // Admin Panel (Yajra DataTables + CRUD)
 Route::prefix('admin')->name('admin.')->group(function () {

@@ -79,6 +79,7 @@ class ToolController extends Controller
 
         // If last chunk, assemble and run actual file conversion
         if ($chunkIndex === $totalChunks - 1) {
+            @set_time_limit(300);
             $outputDir = storage_path('app/converted/' . $uploadId);
             if (!is_dir($outputDir)) {
                 mkdir($outputDir, 0755, true);
@@ -149,15 +150,46 @@ class ToolController extends Controller
             abort(404, 'Converted file not found or expired.');
         }
 
-        return response()->download($path, $filename)->deleteFileAfterSend(true);
+        // Clean up old converted files (> 15 minutes) automatically
+        $baseDir = storage_path('app/converted');
+        foreach (glob($baseDir . '/*', GLOB_ONLYDIR) ?: [] as $oldDir) {
+            if ($oldDir !== $dir && (time() - filemtime($oldDir)) > 900) {
+                array_map('unlink', glob($oldDir . '/*') ?: []);
+                @rmdir($oldDir);
+            }
+        }
+
+        $scale = (int) $request->query('scale', 100);
+        $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+        if (in_array($scale, [75, 50, 25, 10], true) && in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
+            $scaledName = pathinfo($filename, PATHINFO_FILENAME) . '-' . $scale . 'pct.' . $ext;
+            $scaledPath = $dir . '/' . $scaledName;
+            if (!file_exists($scaledPath)) {
+                $python = PHP_OS_FAMILY === 'Windows'
+                    ? (file_exists('C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe')
+                        ? 'C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
+                        : 'python')
+                    : 'python3';
+                $pyCode = 'from PIL import Image; import sys; im=Image.open(sys.argv[1]); s=int(sys.argv[3])/100; im.resize((max(1,int(im.width*s)), max(1,int(im.height*s))), Image.Resampling.LANCZOS).save(sys.argv[2])';
+                $proc = new \Symfony\Component\Process\Process([$python, '-c', $pyCode, $path, $scaledPath, (string) $scale]);
+                $proc->setTimeout(60);
+                $proc->run();
+            }
+            if (file_exists($scaledPath)) {
+                return response()->download($scaledPath, $scaledName);
+            }
+        }
+
+        return response()->download($path, $filename);
     }
 
     public function sitemap()
     {
         $tools = Tool::where('is_active', true)->orderBy('sort_order')->get();
+        $blogs = Blog::where('is_published', true)->get();
 
         return response()
-            ->view('frontend.sitemap', compact('tools'))
+            ->view('frontend.sitemap', compact('tools', 'blogs'))
             ->header('Content-Type', 'application/xml');
     }
 

@@ -19,6 +19,10 @@ class FileConverterService
         'combine-jpg-to-pdf'        => ['jpg', 'jpeg'],
         'webp-to-jpg-png-converter' => ['webp'],
         'png-to-heic-converter'     => ['png'],
+        'merge-pdf'                 => ['pdf'],
+        'split-pdf'                 => ['pdf'],
+        'compress-pdf'              => ['pdf'],
+        'rotate-pdf'                => ['pdf'],
     ];
 
     public function validateExtension(string $slug, string $filename): void
@@ -64,7 +68,7 @@ class FileConverterService
         $python = $this->resolvePythonBinary();
 
         $process = new Process([$python, $script, $slug, $inputPath, $outputDir]);
-        $process->setTimeout(180);
+        $process->setTimeout(300);
         $process->run();
 
         if (!$process->isSuccessful()) {
